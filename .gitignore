@@ -1,0 +1,15 @@
+# Your recordings, datasets and personal texts never go to git
+voice/
+dataset/
+reading/my_texts/*
+!reading/my_texts/example.txt
+reading/reading_order.tsv
+local_settings.json
+*.wav
+*.flac
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

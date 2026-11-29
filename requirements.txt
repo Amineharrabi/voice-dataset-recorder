@@ -1,0 +1,5 @@
+numpy>=1.24
+scipy>=1.10
+sounddevice>=0.4.6
+# optional, for the text check in cut_session.py (downloads the Whisper model on first use)
+faster-whisper>=1.0

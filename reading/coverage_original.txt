@@ -1,0 +1,222 @@
+# Original coverage sentences (written for this project; replaces the Harvard sentences, whose licence is unclear).
+# One sentence per line. Lines starting with # are comments. The builder shuffles these with a fixed seed.
+# Mix: everyday speech, technical words, questions, exclamations, short lines, long lines, rarer sounds
+# (zh as in "measure", th, ng, oy, contractions, consonant clusters).
+
+# --- everyday speech ---
+I honestly thought this would take a weekend, and it took three months.
+Could you pass me the charger, the one with the frayed cable?
+The coffee machine at the office makes a noise like a jet engine.
+We missed the last train, so we walked home in the rain.
+My neighbor's dog barks at every single delivery van.
+She laughed so hard that she nearly dropped her phone.
+Why does every printer jam right before an important meeting?
+The bakery on the corner sells out of croissants by nine.
+He folded the map the wrong way and gave up after a minute.
+I left the window open, and now there's a pigeon in the kitchen.
+That's not a bug, it's an undocumented feature.
+Let's grab lunch somewhere quiet and talk it through.
+The fridge hums louder at night, or maybe I just notice it more.
+Nobody told me the meeting had moved to Thursday.
+Is it just me, or is this room freezing?
+They painted the fence bright yellow without asking anyone.
+A small boy was chasing seagulls along the beach.
+I'll believe it when I see it running on my own machine.
+Please don't touch the cables behind the desk.
+The museum closes early on Sundays, so we should hurry.
+My grandmother still writes every recipe on the back of an envelope.
+The elevator stopped between floors for almost ten minutes.
+He insists that pineapple belongs on pizza, and I've stopped arguing.
+We spent the whole afternoon looking for a missing screw.
+The kettle clicked off just as the doorbell rang.
+I can never remember where I parked the car.
+Our flight was delayed twice and then quietly cancelled.
+The kids built a fort out of couch cushions and refused to leave it.
+She keeps a spare umbrella in every bag she owns.
+It's hard to focus when someone is drilling next door.
+I bought a plant to make the room feel alive, and it died in a week.
+The bus driver waved at every child on the sidewalk.
+There's a strange smell coming from the back of the cupboard.
+He whistled the same four notes all the way to work.
+You should always read the instructions before you start, not after.
+The receipt was so faded that I couldn't read the total.
+I tried to fix the shelf myself, which was a mistake.
+The cat watched the rain as if it were a television show.
+Somebody ate the last slice of cake and blamed the dog.
+We sat on the roof and counted planes until midnight.
+The new sofa is comfortable, but it doesn't fit through the door.
+My phone battery always dies at the worst possible moment.
+She wrapped the gift in newspaper because she ran out of paper.
+The traffic light stayed red for what felt like an hour.
+I keep meaning to learn the guitar, and I keep not doing it.
+He apologized to the vending machine after kicking it.
+The garden looks wild, but every plant is there on purpose.
+Our team lost the game in the very last second.
+I'd rather walk than wait another twenty minutes for a taxi.
+The library smelled of old paper and floor polish.
+
+# --- technical words ---
+The loss went down for an hour and then flatlined completely.
+Every time I change the learning rate, something else breaks.
+The model memorized eight sentences, which is exactly what I wanted.
+A spectrogram is basically a picture of sound over time.
+Attention lets each word look at every other word in the sentence.
+The checkpoint was saved, but the optimizer state was missing.
+I rented a graphics card in a data center I'll never see.
+Quantization squeezes each weight into fewer bits.
+The vocoder turns a blurry picture of sound back into a waveform.
+If the validation loss goes up, the model is probably overfitting.
+My laptop fan sounds like it's begging for mercy.
+The dataset had thousands of speakers reading old books out loud.
+Training finished at four in the morning, and I was awake for it.
+Each phoneme gets stretched to cover a handful of frames.
+Small models are fast, but they forget the details.
+The first samples sounded like someone talking underwater.
+I printed the tensor shape, and it was completely wrong.
+The gradients exploded, so I clipped them and tried again.
+The script crashed right after downloading forty gigabytes.
+Never trust a benchmark you didn't run yourself.
+The encoder reads the text, and the decoder draws the sound.
+Batch size and memory are always fighting each other.
+The alignment map slowly turned into a clean diagonal line.
+A transformer is just a stack of the same block, repeated.
+I pushed the weights to Hugging Face and immediately found a typo.
+The noise schedule decides how quickly the picture appears.
+Inference takes half a second, but loading the model takes ten.
+The tokenizer split my name into three strange pieces.
+Mixed precision made training faster and a little less stable.
+The convolution slides a small window across the whole signal.
+Every layer adds a few more parameters and a little more memory.
+The server rebooted in the middle of the night without asking.
+I accidentally trained on the validation set for a whole day.
+The pitch went up at the end of every sentence, like a question.
+The microphone picks up everything, including my chair.
+We measured the speed on a regular processor with no graphics card.
+The duration predictor guesses how long each sound should last.
+Flow matching moves noise toward data in a straight line.
+The discriminator tries to tell real audio from fake audio.
+My Python environment broke because I installed one tiny package.
+The progress bar said five minutes for about an hour.
+The weights are small enough to send in an email.
+I had to resample every file from forty-eight kilohertz down to twenty-four.
+The model can't pronounce words it has never seen before.
+Real-time means it speaks faster than you can listen.
+I kept the logs, the samples, and every single mistake.
+
+# --- questions ---
+Have you ever heard your own voice coming out of a computer?
+What happens if we make the model even smaller?
+Where did all the memory go?
+Do you think anyone will notice the difference?
+How long would this take on a normal laptop?
+Which one sounds more like a real person?
+Would you rather have speed or quality?
+Can a computer really learn when to take a breath?
+Who decided that this cable should be so short?
+Why would anyone record two thousand sentences in a closet?
+Is it cheating if the computer reads the dictionary first?
+Did it just skip a word, or did I imagine that?
+What's the smallest thing that can still talk?
+How do you even measure whether a voice sounds natural?
+Are you sure you saved the file before closing it?
+Why is the left speaker so much louder than the right one?
+Could this run on a phone, or am I dreaming?
+When was the last time you read something out loud?
+What would you do with a voice that never gets tired?
+Isn't it strange that we never think about how we talk?
+So, does it sound like me or not?
+Should I try it again with a lower learning rate?
+How many hours of audio is enough?
+Why does my recorded voice always sound so weird to me?
+Can you hear the hiss in the background?
+
+# --- exclamations and short lines ---
+Wait, it actually said the whole sentence!
+That was way better than I expected!
+Oh no, I forgot to press record.
+No way, it worked on the first try!
+Okay, that's genuinely creepy.
+Finally, a sample that doesn't sound like a robot!
+Stop, stop, stop, go back a second.
+Wow, listen to that pause, it's almost natural.
+Not again.
+Absolutely not.
+Here we go.
+Let's find out.
+Fair enough.
+That's it, that's the whole trick.
+Close, but not quite.
+Well, that escalated quickly.
+Huge mistake.
+Perfect, do it again.
+I give up, let's try something else.
+Okay, one more time.
+Yes!
+Hmm, interesting.
+Thanks for watching, and see you in the next one.
+Right, back to work.
+Seriously, who wrote this code?
+
+# --- rarer sounds and clusters ---
+The thick thread through the thimble was thinner than I thought.
+Measure the pleasure of a leisurely treasure hunt.
+The judge looked at the jagged edge of the old bridge.
+The cheap chair squeaked as she reached for the cheese.
+Vivid violet vines covered the van's broken window.
+A shy sheep shivered in the shallow shade.
+Bright blue balloons bobbed above the busy market.
+The usual vision of the azure sea had vanished in the fog.
+Her younger brother bought a beige garage door.
+The genre of the film was hard to describe.
+The boy enjoyed the noisy toy more than the expensive one.
+He sprinkled crushed almonds over the strawberries.
+Twelve fifths of the sixth class were present.
+The thirsty athletes gathered at the north gate.
+She sang a long song while hanging the washing.
+The strengths of the plan were obvious, but so were the weaknesses.
+Three strong scripts stretched the schedule.
+The cloths were folded neatly on the clothesline.
+Watch which witch wears the wristwatch.
+The oil boiled over and spoiled the soil.
+His mouth was full of sour flowers, he said with a frown.
+We should look for the cook's book in the wooden box.
+The beautiful view made the newcomers pause.
+The ship's captain shouted orders through the storm.
+The giraffe's neck stretched gently over the fence.
+A rhythm of soft drums echoed through the valley.
+Zebras grazed lazily in the hazy afternoon.
+The fifth month was the warmest of the year.
+Thousands of other voices joined the chorus.
+The prisoners were released at dawn without warning.
+Anything worth doing is worth doing slowly.
+The jewelry in the window caught everyone's attention.
+The squirrel scrambled up the crooked branch.
+Nobody expected the twins to win the chess tournament.
+The occasion called for a casual conversation.
+The pleasure of a quiet morning is underrated.
+A huge yellow yacht yawned across the harbor.
+The plumber fixed the faucet in a matter of seconds.
+She glanced at the clock and grabbed her gloves.
+The dwarf planet drifted through the dark.
+They thanked the youth choir with a long round of applause.
+The engineer explained the bridge design with great enthusiasm.
+Grilled fish and fresh bread were waiting on the table.
+The tiny spider spun a perfect web overnight.
+He hurried through the crowd, clutching a crumpled ticket.
+The volcano erupted with a deep and terrible rumble.
+Fresh snow crunched under our boots as we climbed.
+The whole world seemed to hold its breath.
+My mother's mother was a nurse during the war.
+The worth of a word depends on who is listening.
+
+# --- longer sentences ---
+When you train a model for the first time, the most important thing is not the result but the logs you keep along the way.
+The rain had stopped by the time we reached the top of the hill, and the whole valley was covered in a thin white mist.
+If you listen closely to the early samples, you can hear the model trying to find the rhythm of speech before it finds the words.
+She opened the old notebook, turned the yellowed pages carefully, and found the letter her father had written forty years before.
+It turns out that teaching a computer to talk is less about the words and more about the tiny pauses between them.
+The train rattled along the coast for hours, past fishing villages, empty beaches, and a lighthouse painted red and white.
+Before you spend any money on a big training run, make sure the model can memorize a tiny dataset, because that catches most bugs.
+We argued for twenty minutes about which restaurant to choose, and then we ended up cooking pasta at home anyway.
+The best part of building something from scratch is that every single mistake is your own, and so is every small success.
+Somewhere between the third and fourth cup of coffee, I realized the bug had been in the very first line of the file.

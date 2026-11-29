@@ -1,0 +1,28 @@
+# Put your own texts in this folder: any .txt file whose name doesn't start with "example".
+# These are the most valuable lines you'll record: they teach the model YOUR delivery (your words, your rhythm,
+# your topics). Aim for 20-40 paragraphs written the way you actually talk, e.g. in the style of your videos,
+# podcast or streams. This folder is git-ignored, except this example file.
+#
+# Format:
+#   - paragraphs separated by a blank line
+#   - each paragraph starts with a "## title" line (not read aloud)
+#   - one sentence per line: each line becomes one clip; the prompter shows the previous and next lines
+#     dimmed, so the delivery can flow like real narration
+#   - write numbers as words ("twenty-four dollars"), so the text is exactly what gets said, or add a hint:
+#       It cost $24.  || say: It cost twenty-four dollars.
+#       Siobhan said hi. || note: shi-VAWN
+#   - lines starting with a single # are comments
+#
+# Once you have recorded lines from a file, only add new paragraphs at the END of it (line IDs come from positions).
+
+## Example: why I'm doing this
+So here's the plan for today.
+I'm going to read a lot of sentences out loud, one after another.
+It sounds boring, and honestly, it kind of is.
+But every sentence is one more example a model can learn from.
+
+## Example: a small tangent
+Quick tangent before we continue.
+Why does every cable I own get tangled the moment I put it in a drawer?
+Nobody knows, and nobody will ever know.
+Anyway, back to the actual topic.
