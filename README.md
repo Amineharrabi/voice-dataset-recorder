@@ -10,8 +10,9 @@ exporter that assembles everything into an LJSpeech-style dataset (`wavs/` + `me
 
 ## What it does
 
-- **Prompter** (`prompter.py`): one line at a time, full screen, black background. Keys for next, redo, back, skip
-  and pause. Progress carries over between sessions automatically.
+- **Prompter** (`prompter.py`): one line at a time, full screen, black background, with the next line previewed
+  small and dimmed right under it so you can read ahead. Keys for next, redo, back, skip and pause. Progress carries over
+  between sessions automatically.
 - **Recording built in**: 48 kHz, 24-bit mono WAV per session. Every key press is stamped with its exact position
   in the recording (from the audio clock), so lines can be cut without any manual syncing. The WAV header is
   updated every second, so a crash still leaves a valid file.

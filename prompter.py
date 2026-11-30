@@ -84,6 +84,7 @@ def ensure_order(order_path):
         bro.main(quiet=True)
 
 BG, FG, DIM, INFO, AMBER, RED, GREEN = "#000000", "#FFFFFF", "#5C5C5C", "#8C8C8C", "#E8B04A", "#E05A5A", "#5BC07A"
+HALF = "#808080"      # FG at 50% opacity on BG (Tk canvas text has no alpha): the next-line preview
 METER_BG = "#1E1E1E"
 WARN_MIN, MAX_MIN = 40, 45
 ROOM_TONE_S = 10
@@ -271,6 +272,7 @@ class Prompter:
         self._fonts = {
             "main": tkfont.Font(family=fam, size=-int(h * 0.052)),
             "ctx": tkfont.Font(family=fam, size=-int(h * 0.034)),
+            "next": tkfont.Font(family=fam, size=-int(h * 0.027)),
             "hint": tkfont.Font(family=fam, size=-int(h * 0.032)),
             "info": tkfont.Font(family=fam, size=-int(h * 0.022)),
             "big": tkfont.Font(family=fam, size=-int(h * 0.075), weight="bold"),
@@ -438,6 +440,9 @@ class Prompter:
             parts.append(("note: " + row["note"], F["hint"], AMBER, h * 0.02))
         if next_row:
             parts.append((next_row["text"], F["ctx"], DIM, h * 0.035))
+        elif self.idx + 1 < len(self.order):
+            # the line after this one, small and half-bright right under the current one, to read ahead
+            parts.append((self.order[self.idx + 1]["text"], F["next"], HALF, h * 0.035))
         self.stack(parts, w, h)
         self.draw_header(F, w, h)
         if self.take > 1:

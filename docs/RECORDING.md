@@ -83,7 +83,9 @@ the last key press.
 - Sip water often: a dry mouth makes lip smacks and clicks before words, and the model learns those too.
 - Amber `say:` lines show how to read numbers and symbols ("$24" → "twenty-four dollars"). Read the `say:` version:
   it becomes the transcript. Amber `note:` lines are pronunciation or stress hints.
-- Paragraphs from your own texts show the previous and next lines dimmed: let the sentences flow like real
+- The next line is previewed small and half-bright right under the current one: glance at it while you finish
+  the current line, so you're ready, but finish speaking before you press the key.
+- Paragraphs from your own texts also show the previous sentence dimmed above: let the sentences flow like real
   narration, pressing Space at the end of each sentence.
 
 ## After every session: cut and check
