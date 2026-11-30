@@ -80,6 +80,7 @@ the last key press.
 - Your normal voice, pace and energy: not an audiobook voice, not a performance. Read the old-novel ARCTIC lines as
   if they were your own script.
 - Keep the energy the same across sessions; the same time of day helps. Don't record with a cold or a tired voice.
+- Sip water often: a dry mouth makes lip smacks and clicks before words, and the model learns those too.
 - Amber `say:` lines show how to read numbers and symbols ("$24" → "twenty-four dollars"). Read the `say:` version:
   it becomes the transcript. Amber `note:` lines are pronunciation or stress hints.
 - Paragraphs from your own texts show the previous and next lines dimmed: let the sentences flow like real
@@ -102,11 +103,15 @@ What it does:
 2. Measures the noise floor from the room tone, and warns if that's pure digital silence (something gates the mic).
 3. Keeps the newest take of every line that ended with Space; takes ended by R, ← or P are dropped.
 4. Finds where the speech starts and ends inside each take and cuts it with 0.15 s before and 0.2 s after,
-   stopping short of the next key press. Clips are mono, 24-bit, at the recording's sample rate.
+   starting after the release click of the key that showed the line and stopping short of the next key press.
+   Clips are mono, 24-bit, at the recording's sample rate.
 5. Measures every clip and runs Whisper on it to compare with the expected text.
 
-Open `cut\review.html`: the summary, the room tone to listen to, every flagged clip with a player, and a random
-sample of unflagged ones. Listen to every flagged clip.
+Open `cut\review.html`: the summary, the room tone to listen to, every flagged clip with a player, the unflagged
+clips where Whisper heard a word or two differently, and a random sample of the rest. Listen to every flagged clip,
+and give the small differences a quick listen: most are Whisper's spelling of a name, but a one-word slip ("straight
+after" read for "right after") stays under the flag threshold in a long line and would leave a wrong word in the
+transcript.
 
 | Flag | Meaning | What to do |
 |---|---|---|

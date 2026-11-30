@@ -48,6 +48,8 @@ WINDOW_ENDERS = {"next", "redo", "back", "skip", "pause", "session_end_requested
 PAD_BEFORE, PAD_AFTER = 0.15, 0.20
 SEARCH_BEFORE, SEARCH_AFTER = 0.15, 0.10   # how far outside the logged window speech may be found
 KEY_GUARD = 0.08                          # stay this far before the logged key press (key click)
+RELEASE_GUARD = 0.20                      # and start this long after the press that showed the line: the key's
+                                          # release click comes 0.08-0.18 s after the press
 ONSET_MIN = 0.06                          # speech must stay above threshold this long (rejects key clicks)
 
 # flag thresholds
@@ -274,8 +276,20 @@ def int_words(n):
     return str(n)
 
 
+ORDINAL_END = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth",
+               "nine": "ninth", "twelve": "twelfth"}
+
+
+def ordinal_words(n):
+    *head, last = int_words(n).split()
+    last = ORDINAL_END.get(last) or (last[:-1] + "ieth" if last.endswith("y") else last + "th")
+    return " ".join(head + [last])
+
+
 def spell_numbers(s):
-    """Whisper writes '40 GB', '$24', '12%'; the transcripts say 'forty gigabytes'. Spell those out."""
+    """Whisper writes '40 GB', '$24', '12%', '20th'; the transcripts say 'forty gigabytes'. Spell those out."""
+    s = re.sub(r"\b(\d{1,9})(?:st|nd|rd|th)\b", lambda m: " " + ordinal_words(int(m.group(1))) + " ", s, flags=re.I)
+
     def num(m):
         whole, frac = m.group(1).replace(",", ""), m.group(2)
         out = int_words(int(whole)) if len(whole) < 13 else whole
@@ -538,6 +552,7 @@ def main(argv=None):
             flags.append("from_paused_take")
         lo, hi = ws - search_before, we + search_after
         cs = max(lo, on - PAD_BEFORE)
+        cs = max(cs, min(ws + RELEASE_GUARD, on - 0.05))   # skip the release click unless speech began right away
         ce = min(hi, off + PAD_AFTER)
         if off < we - KEY_GUARD:
             ce = min(ce, we - KEY_GUARD)
@@ -676,7 +691,11 @@ def main(argv=None):
 
 def write_review(path, summary, lines, rows, flagged, n_sample):
     ok = [r for r in rows if r.get("file") and not r.get("flags")]
-    sample = random.Random(0).sample(ok, min(n_sample, len(ok)))
+    # small Whisper differences below the flag threshold: often Whisper's spelling of a name, sometimes a real
+    # one-word slip ("straight after" for "right after") that would put a wrong word in the transcript
+    minor = [r for r in ok if r.get("wer", 0) > 0]
+    rest = [r for r in ok if r.get("wer", 0) == 0]
+    sample = random.Random(0).sample(rest, min(n_sample, len(rest)))
 
     def tr(r):
         player = (f'<audio controls preload="none" src="clips/{html.escape(r["file"])}"></audio>'
@@ -712,7 +731,11 @@ audio {{ width:220px; height:32px; }} .flag {{ display:inline-block; background:
 <audio controls preload="none" src="roomtone.wav"></audio>
 <h2>Flagged clips ({len(flagged)})</h2>
 <div class="wrap"><table>{head}{''.join(tr(r) for r in flagged) or '<tr><td colspan=6>None.</td></tr>'}</table></div>
-<h2>Random sample of unflagged clips ({len(sample)})</h2>
+<h2>Small text differences, not flagged ({len(minor)})</h2>
+<p><small>Whisper heard a word or two differently. Usually its own spelling of a name; sometimes a real slip, which
+would leave a wrong word in the transcript. A quick listen.</small></p>
+<div class="wrap"><table>{head}{''.join(tr(r) for r in minor) or '<tr><td colspan=6>None.</td></tr>'}</table></div>
+<h2>Random sample of other unflagged clips ({len(sample)})</h2>
 <div class="wrap"><table>{head}{''.join(tr(r) for r in sample)}</table></div>
 </main></body></html>"""
     with open(path, "w", encoding="utf-8") as f:
